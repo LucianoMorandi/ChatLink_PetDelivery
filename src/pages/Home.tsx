@@ -28,7 +28,9 @@ const Home = () => {
     fetchProducts();
   }, []);
 
-  const categories = Array.from(new Set(products.map((p) => p.category)));
+  const categories = Array.from(new Set(products.map((p) => p.category))).sort((a, b) =>
+  a.localeCompare(b)
+);
 
   const filteredProducts = products.filter((p) =>
     p.name.toLowerCase().includes(search.toLowerCase())
